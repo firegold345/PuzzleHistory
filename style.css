@@ -821,3 +821,1073 @@ body {
         min-height: auto;
     }
 }
+
+/* =========================================================
+   谜题档案页面
+========================================================= */
+
+.archive-page {
+    width: min(1180px, calc(100% - 48px));
+
+    margin: 0 auto;
+
+    padding: 70px 0 120px;
+}
+
+
+/* =========================================================
+   面包屑
+========================================================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 35px;
+
+    color: #777386;
+
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #9690a5;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.breadcrumb a:hover {
+    color: #cf8dff;
+}
+
+
+
+/* =========================================================
+   档案顶部 Hero
+========================================================= */
+
+.archive-hero {
+    margin-bottom: 50px;
+}
+
+.archive-hero-content {
+    position: relative;
+
+    min-height: 280px;
+
+    padding: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(157, 121, 224, 0.22);
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(151, 78, 218, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(76, 107, 255, 0.12),
+            transparent 40%
+        ),
+        rgba(20, 19, 36, 0.82);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.25);
+}
+
+.archive-hero-content::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    pointer-events: none;
+}
+
+.archive-hero-text {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.archive-hero h1 {
+    margin-bottom: 18px;
+
+    color: #ffffff;
+
+    font-size: 48px;
+
+    letter-spacing: -2px;
+}
+
+.archive-hero h1 span {
+    margin-left: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #d67fff,
+            #8d8cff,
+            #70a1ff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.archive-hero p {
+    max-width: 650px;
+
+    color: #9691a5;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+}
+
+
+
+/* =========================================================
+   Hero 右侧图形
+========================================================= */
+
+.archive-symbol {
+    position: relative;
+
+    width: 180px;
+    height: 180px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.symbol-ring {
+    position: absolute;
+
+    border-radius: 50%;
+}
+
+.ring-1 {
+    width: 165px;
+    height: 165px;
+
+    border:
+        1px solid rgba(193, 115, 255, 0.18);
+
+    animation:
+        archiveRotate 18s linear infinite;
+}
+
+.ring-1::after {
+    content: "";
+
+    position: absolute;
+
+    top: 14px;
+    left: 27px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #d07cff;
+
+    box-shadow:
+        0 0 15px #c779ff;
+}
+
+.ring-2 {
+    width: 115px;
+    height: 115px;
+
+    border:
+        1px dashed rgba(101, 132, 255, 0.3);
+
+    animation:
+        archiveRotateReverse 13s linear infinite;
+}
+
+.symbol-core {
+    width: 72px;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(205, 132, 255, 0.4);
+
+    border-radius: 20px;
+
+    color: #d98aff;
+
+    background:
+        rgba(192, 99, 255, 0.08);
+
+    font-size: 33px;
+
+    box-shadow:
+        0 0 35px rgba(184, 86, 255, 0.13);
+}
+
+@keyframes archiveRotate {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes archiveRotateReverse {
+
+    to {
+        transform: rotate(-360deg);
+    }
+
+}
+
+
+
+/* =========================================================
+   搜索 / 工具栏
+========================================================= */
+
+.archive-toolbar {
+    margin-bottom: 35px;
+
+    padding: 22px;
+
+    border:
+        1px solid rgba(152, 130, 200, 0.15);
+
+    border-radius: 14px;
+
+    background:
+        rgba(18, 17, 31, 0.76);
+}
+
+.archive-search {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 18px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(159, 135, 218, 0.25);
+
+    border-radius: 10px;
+
+    background:
+        rgba(7, 9, 17, 0.65);
+}
+
+.search-icon {
+    padding-left: 18px;
+
+    color: #888397;
+
+    font-size: 20px;
+}
+
+.archive-search input {
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+    outline: none;
+
+    color: #eeeaf6;
+
+    background: transparent;
+
+    font-size: 14px;
+}
+
+.archive-search input::placeholder {
+    color: #656170;
+}
+
+.archive-search button {
+    align-self: stretch;
+
+    min-width: 100px;
+
+    border: none;
+
+    border-left:
+        1px solid rgba(190, 120, 255, 0.2);
+
+    color: #e7c7ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(161, 84, 224, 0.24),
+            rgba(85, 101, 223, 0.16)
+        );
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.archive-search button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(177, 94, 245, 0.34),
+            rgba(89, 107, 241, 0.25)
+        );
+}
+
+
+
+/* =========================================================
+   筛选按钮
+========================================================= */
+
+.archive-filters {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.filter-button {
+    padding: 8px 15px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 7px;
+
+    color: #8f899b;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.filter-button:hover {
+    color: #ffffff;
+
+    border-color:
+        rgba(198, 120, 255, 0.35);
+}
+
+.filter-button.active {
+    color: #ebd5ff;
+
+    border-color:
+        rgba(196, 116, 255, 0.45);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(177, 80, 235, 0.18),
+            rgba(93, 100, 220, 0.12)
+        );
+}
+
+
+
+/* =========================================================
+   统计
+========================================================= */
+
+.archive-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 60px;
+}
+
+.archive-stat {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    border:
+        1px solid rgba(143, 126, 190, 0.15);
+
+    border-radius: 11px;
+
+    background:
+        rgba(19, 18, 32, 0.7);
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+}
+
+.purple-stat {
+    color: #d47cff;
+    background: rgba(197, 93, 255, 0.1);
+}
+
+.blue-stat {
+    color: #6f99ff;
+    background: rgba(80, 119, 255, 0.1);
+}
+
+.pink-stat {
+    color: #ef76de;
+    background: rgba(238, 90, 206, 0.1);
+}
+
+.yellow-stat {
+    color: #f5c85b;
+    background: rgba(239, 190, 55, 0.1);
+}
+
+.archive-stat strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #f8f6ff;
+
+    font-size: 20px;
+}
+
+.archive-stat span {
+    color: #787384;
+
+    font-size: 11px;
+}
+
+
+
+/* =========================================================
+   档案 section 标题
+========================================================= */
+
+.archive-section-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.section-small-title {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #af74d5;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.archive-section-header h2 {
+    color: #f4f1fb;
+
+    font-size: 24px;
+}
+
+.archive-sort {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #75717e;
+
+    font-size: 12px;
+}
+
+.archive-sort select {
+    padding: 8px 12px;
+
+    outline: none;
+
+    border:
+        1px solid rgba(158, 135, 215, 0.18);
+
+    border-radius: 7px;
+
+    color: #a39eae;
+
+    background: #11121d;
+}
+
+
+
+/* =========================================================
+   谜题卡片网格
+========================================================= */
+
+.puzzle-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+
+
+/* =========================================================
+   谜题卡片
+========================================================= */
+
+.puzzle-card {
+    position: relative;
+
+    min-height: 335px;
+
+    padding: 23px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(151, 129, 198, 0.17);
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(23, 22, 39, 0.93),
+            rgba(13, 15, 26, 0.93)
+        );
+
+    transition:
+        0.25s ease;
+}
+
+.puzzle-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(195, 117, 255, 0.5),
+            transparent
+        );
+}
+
+.puzzle-card:hover {
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(192, 116, 255, 0.37);
+
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.27),
+        0 0 30px rgba(170, 80, 255, 0.05);
+}
+
+
+
+/* =========================================================
+   卡片顶部
+========================================================= */
+
+.puzzle-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.puzzle-type {
+    padding: 5px 8px;
+
+    border-radius: 5px;
+
+    color: #be88ff;
+
+    background:
+        rgba(170, 87, 255, 0.1);
+
+    font-size: 10px;
+}
+
+.cipher {
+    color: #7ca4ff;
+
+    background:
+        rgba(77, 114, 255, 0.1);
+}
+
+.word-type {
+    color: #ec85dc;
+
+    background:
+        rgba(225, 89, 192, 0.09);
+}
+
+.math-type {
+    color: #ffc961;
+
+    background:
+        rgba(229, 173, 52, 0.09);
+}
+
+.visual-type {
+    color: #72d9c7;
+
+    background:
+        rgba(67, 202, 183, 0.09);
+}
+
+.hunt-type {
+    color: #d087ff;
+
+    background:
+        rgba(193, 94, 255, 0.1);
+}
+
+
+
+/* =========================================================
+   难度
+========================================================= */
+
+.difficulty {
+    font-size: 10px;
+}
+
+.difficulty.easy {
+    color: #66d5ae;
+}
+
+.difficulty.medium {
+    color: #e5bb5c;
+}
+
+.difficulty.hard {
+    color: #e47791;
+}
+
+
+
+/* =========================================================
+   卡片图标
+========================================================= */
+
+.puzzle-card-icon {
+    width: 47px;
+    height: 47px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(196, 117, 255, 0.23);
+
+    border-radius: 10px;
+
+    color: #ca83ff;
+
+    background:
+        rgba(177, 83, 255, 0.08);
+
+    font-size: 21px;
+}
+
+.cipher-icon {
+    color: #729cff;
+
+    border-color:
+        rgba(93, 130, 255, 0.25);
+
+    background:
+        rgba(79, 110, 255, 0.07);
+}
+
+.word-icon {
+    color: #e87ed9;
+}
+
+.math-icon {
+    color: #e9bd57;
+}
+
+.visual-icon {
+    color: #71d4c3;
+}
+
+.hunt-icon {
+    color: #cd7cff;
+}
+
+
+
+/* =========================================================
+   谜题内容
+========================================================= */
+
+.puzzle-card h3 {
+    margin-bottom: 11px;
+
+    color: #f5f2fb;
+
+    font-size: 18px;
+}
+
+.puzzle-card > p {
+    min-height: 70px;
+
+    margin-bottom: 18px;
+
+    color: #85808f;
+
+    font-size: 12px;
+
+    line-height: 1.75;
+}
+
+
+
+/* =========================================================
+   Meta
+========================================================= */
+
+.puzzle-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.puzzle-meta span {
+    padding: 5px 7px;
+
+    border-radius: 5px;
+
+    color: #777280;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    font-size: 9px;
+}
+
+
+
+/* =========================================================
+   卡片底部
+========================================================= */
+
+.puzzle-card-bottom {
+    padding-top: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.05);
+}
+
+.puzzle-date {
+    color: #625e6c;
+
+    font-size: 9px;
+}
+
+.puzzle-link {
+    color: #b57cdf;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.puzzle-link:hover {
+    color: #df9dff;
+}
+
+
+
+/* =========================================================
+   精选谜题
+========================================================= */
+
+.featured-puzzle {
+    border-color:
+        rgba(196, 116, 255, 0.3);
+}
+
+.featured-mark {
+    position: absolute;
+
+    right: -30px;
+    top: 16px;
+
+    width: 120px;
+
+    padding: 5px;
+
+    transform: rotate(38deg);
+
+    color: #ead7ff;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7f4ba7,
+            #6349a9
+        );
+
+    font-size: 7px;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =========================================================
+   分页
+========================================================= */
+
+.pagination {
+    margin-top: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.page-number,
+.page-arrow {
+    width: 37px;
+    height: 37px;
+
+    border:
+        1px solid rgba(153, 130, 196, 0.15);
+
+    border-radius: 7px;
+
+    color: #898491;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.page-number:hover,
+.page-arrow:hover {
+    color: #ffffff;
+
+    border-color:
+        rgba(196, 116, 255, 0.35);
+}
+
+.page-number.active {
+    color: #f0ddff;
+
+    border-color:
+        rgba(196, 116, 255, 0.45);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(167, 78, 227, 0.21),
+            rgba(87, 100, 219, 0.12)
+        );
+}
+
+.pagination > span {
+    color: #625d6c;
+}
+
+
+
+/* =========================================================
+   Footer
+========================================================= */
+
+.archive-footer {
+    padding: 35px 24px;
+
+    border-top:
+        1px solid rgba(176, 111, 255, 0.12);
+
+    color: #797382;
+
+    background:
+        rgba(8, 9, 16, 0.4);
+
+    text-align: center;
+}
+
+.archive-footer > div > span {
+    color: #aa7bcc;
+
+    font-size: 13px;
+}
+
+.archive-footer p {
+    margin-top: 8px;
+
+    font-size: 10px;
+}
+
+
+
+/* =========================================================
+   响应式
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .puzzle-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .archive-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .archive-symbol {
+        opacity: 0.6;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .archive-page {
+        width:
+            calc(100% - 30px);
+
+        padding-top: 45px;
+    }
+
+    .archive-hero-content {
+        padding: 30px 24px;
+    }
+
+    .archive-hero h1 {
+        font-size: 37px;
+    }
+
+    .archive-symbol {
+        display: none;
+    }
+
+    .puzzle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .archive-section-header {
+        align-items: flex-start;
+
+        gap: 20px;
+
+        flex-direction: column;
+    }
+
+    .archive-search button {
+        min-width: 75px;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .archive-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
