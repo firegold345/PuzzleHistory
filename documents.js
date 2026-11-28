@@ -4,7 +4,7 @@
 
 const PDF_DOCUMENTS = [
     {
-        title: "2026 年度大事记",
+        title: "2026年度中文解谜社群十大新闻",
         filename: "2026年重要事件.pdf"
     },
 ];
