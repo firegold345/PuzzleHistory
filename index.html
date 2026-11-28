@@ -1,2 +1,79 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PDF 文档中心</title><script src="assets/dates.js"></script><script>if(window.PDF_DATES && window.PDF_DATES.length){location.replace([...window.PDF_DATES].sort().reverse()[0]+'.html');}</script></head><body><p>进入 <a href="2026-11-27.html">PDF 文档中心</a></p></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 文档中心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h1>文档目录</h1>
+            <nav aria-label="PDF 文档目录">
+                <ul id="document-list"></ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="toolbar">
+                <h2 id="document-title" aria-live="polite">请选择文档</h2>
+                <a id="open-pdf" target="_blank" rel="noopener" hidden>新窗口打开 PDF ↗</a>
+            </header>
+            <div class="pdf-container">
+                <iframe id="pdf-viewer" title="PDF 文档预览" hidden></iframe>
+            </div>
+        </main>
+    </div>
+
+    <!-- 先加载文件名配置，再生成目录 -->
+    <script src="documents.js"></script>
+    <script>
+        const list = document.getElementById("document-list");
+        const viewer = document.getElementById("pdf-viewer");
+        const title = document.getElementById("document-title");
+        const openLink = document.getElementById("open-pdf");
+        const PDF_DIRECTORY = "pdfs/";
+
+        function showPDF(filename, button) {
+            // 编码文件名，支持中文、空格、# 等特殊字符。
+            const pdfURL = PDF_DIRECTORY + encodeURIComponent(filename);
+
+            // FitH 请求浏览器 PDF 阅读器按页面宽度显示。
+            viewer.src = pdfURL + "#view=FitH";
+            viewer.title = filename + " - PDF 预览";
+            viewer.hidden = false;
+            title.textContent = filename;
+            openLink.href = pdfURL;
+            openLink.hidden = false;
+
+            // 更新当前选中的目录项。
+            list.querySelectorAll(".document-button").forEach(item => {
+                item.classList.remove("active");
+                item.removeAttribute("aria-current");
+            });
+            button.classList.add("active");
+            button.setAttribute("aria-current", "true");
+        }
+
+        PDF_DOCUMENTS.forEach(filename => {
+            const li = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "document-button";
+            button.textContent = filename;
+            button.addEventListener("click", () => showPDF(filename, button));
+            li.appendChild(button);
+            list.appendChild(li);
+        });
+
+        // 默认打开第一份文档；空目录则显示提示。
+        const firstButton = list.querySelector(".document-button");
+        if (firstButton) {
+            showPDF(PDF_DOCUMENTS[0], firstButton);
+        } else {
+            title.textContent = "暂无 PDF 文档";
+        }
+    </script>
+</body>
+</html>
