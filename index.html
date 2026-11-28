@@ -27,54 +27,65 @@
         </main>
     </div>
 
-    <!-- 先加载文件名配置，再生成目录 -->
-    <script src="documents.js"></script>
-    <script>
-        const list = document.getElementById("document-list");
-        const viewer = document.getElementById("pdf-viewer");
-        const title = document.getElementById("document-title");
-        const openLink = document.getElementById("open-pdf");
-        const PDF_DIRECTORY = "pdfs/";
+   
+<script src="documents.js"></script>
+<script>
+    const list = document.getElementById("document-list");
+    const viewer = document.getElementById("pdf-viewer");
+    const title = document.getElementById("document-title");
+    const openLink = document.getElementById("open-pdf");
+    const PDF_DIRECTORY = "pdfs/";
 
-        function showPDF(filename, button) {
-            // 编码文件名，支持中文、空格、# 等特殊字符。
-            const pdfURL = PDF_DIRECTORY + encodeURIComponent(filename);
+    function showPDF(doc, button) {
+        // 获取实际 PDF 文件路径
+        const pdfURL = PDF_DIRECTORY + encodeURIComponent(doc.filename);
 
-            // FitH 请求浏览器 PDF 阅读器按页面宽度显示。
-            viewer.src = pdfURL + "#view=FitH";
-            viewer.title = filename + " - PDF 预览";
-            viewer.hidden = false;
-            title.textContent = filename;
-            openLink.href = pdfURL;
-            openLink.hidden = false;
+        // 加载 PDF，按页面宽度显示
+        viewer.src = pdfURL + "#view=FitH";
+        viewer.title = doc.title + " - PDF 预览";
+        viewer.hidden = false;
 
-            // 更新当前选中的目录项。
-            list.querySelectorAll(".document-button").forEach(item => {
-                item.classList.remove("active");
-                item.removeAttribute("aria-current");
-            });
-            button.classList.add("active");
-            button.setAttribute("aria-current", "true");
-        }
+        // 显示自定义标题
+        title.textContent = doc.title;
 
-        PDF_DOCUMENTS.forEach(filename => {
-            const li = document.createElement("li");
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "document-button";
-            button.textContent = filename;
-            button.addEventListener("click", () => showPDF(filename, button));
-            li.appendChild(button);
-            list.appendChild(li);
+        // 新窗口打开实际 PDF 文件
+        openLink.href = pdfURL;
+        openLink.hidden = false;
+
+        // 更新当前选中的目录项
+        list.querySelectorAll(".document-button").forEach(item => {
+            item.classList.remove("active");
+            item.removeAttribute("aria-current");
         });
 
-        // 默认打开第一份文档；空目录则显示提示。
-        const firstButton = list.querySelector(".document-button");
-        if (firstButton) {
-            showPDF(PDF_DOCUMENTS[0], firstButton);
-        } else {
-            title.textContent = "暂无 PDF 文档";
-        }
-    </script>
+        button.classList.add("active");
+        button.setAttribute("aria-current", "true");
+    }
+
+    // 根据配置生成目录
+    PDF_DOCUMENTS.forEach(doc => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "document-button";
+        button.textContent = doc.title;
+
+        button.addEventListener("click", () => showPDF(doc, button));
+
+        li.appendChild(button);
+        list.appendChild(li);
+    });
+
+    // 默认打开第一份文档
+    const firstButton = list.querySelector(".document-button");
+
+    if (firstButton) {
+        showPDF(PDF_DOCUMENTS[0], firstButton);
+    } else {
+        title.textContent = "暂无 PDF 文档";
+    }
+</script>
+
 </body>
 </html>
